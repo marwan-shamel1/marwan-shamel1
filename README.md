@@ -3,9 +3,9 @@
 <h1 align="center">Hi, I'm Marwan Shamel</h1>
 <h3 align="center">Backend Developer & AI Engineer | Node.js · React · Machine Learning</h3>
 
-<p align="center">
+<!-- <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1000&color=6A5AE0&center=true&vCenter=true&width=600&lines=Building+backend+services+with+Node.js;Developing+AI+and+computer+vision+projects;Creating+full-stack+experiences+with+React" alt="Backend, AI, and full-stack development" />
-</p>
+</p> -->
 
 <p align="center">
   <img src="https://github.com/marwan-shamel1.png?size=300" width="150" alt="Marwan's GitHub profile photo" />
