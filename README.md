@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <img src="https://private-user-images.githubusercontent.com/116935697/361184097-b684bb74-db1c-4590-94ac-094ae01d1580.gif" width="430" alt="Marwan's project demo" />
+  <img src="https://github.com/marwan-shamel1.png?size=300" width="150" alt="Marwan's GitHub profile photo" />
 </p>
 
 <p align="center">
@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=marwan-shamel1&show_icons=true&theme=tokyonight&hide_border=true" height="165" alt="GitHub statistics" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=marwan-shamel1&layout=compact&theme=tokyonight&hide_border=true" height="165" alt="Most used languages" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=marwan-shamel1&theme=github_dark" height="165" alt="GitHub statistics" />
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=marwan-shamel1&theme=github_dark" height="165" alt="Most used languages" />
 </p>
 
 ## About me
@@ -111,10 +111,10 @@ I also mentor and teach technology programs. My interests include backend archit
 ## Selected projects
 
 <p align="center">
-  <a href="https://github.com/marwan-shamel1/Object-detection-cv-pipeline"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marwan-shamel1&repo=Object-detection-cv-pipeline&theme=tokyonight&hide_border=true" alt="Object detection project" /></a>
-  <a href="https://github.com/marwan-shamel1/Cnn_models"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marwan-shamel1&repo=Cnn_models&theme=tokyonight&hide_border=true" alt="CNN models project" /></a>
-  <a href="https://github.com/marwan-shamel1/sentiment-app"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marwan-shamel1&repo=sentiment-app&theme=tokyonight&hide_border=true" alt="Sentiment analysis project" /></a>
-  <a href="https://github.com/marwan-shamel1/NLP-PROJ"><img src="https://github-readme-stats.vercel.app/api/pin/?username=marwan-shamel1&repo=NLP-PROJ&theme=tokyonight&hide_border=true" alt="NLP translation project" /></a>
+  <a href="https://github.com/marwan-shamel1/Object-detection-cv-pipeline"><img src="https://img.shields.io/github/stars/marwan-shamel1/Object-detection-cv-pipeline?style=for-the-badge&label=Object%20Detection%20Stars" alt="Object detection repository stars" /></a>
+  <a href="https://github.com/marwan-shamel1/Cnn_models"><img src="https://img.shields.io/github/languages/top/marwan-shamel1/Cnn_models?style=for-the-badge&label=CNN%20Models" alt="CNN models top language" /></a>
+  <a href="https://github.com/marwan-shamel1/sentiment-app"><img src="https://img.shields.io/github/languages/top/marwan-shamel1/sentiment-app?style=for-the-badge&label=Sentiment%20Analysis" alt="Sentiment analysis top language" /></a>
+  <a href="https://github.com/marwan-shamel1/NLP-PROJ"><img src="https://img.shields.io/github/languages/top/marwan-shamel1/NLP-PROJ?style=for-the-badge&label=NLP%20Translation" alt="NLP translation top language" /></a>
 </p>
 
 - [Virtual Try-On (IDM-VTON)](https://colab.research.google.com/drive/1UlDBEwroxwf_gV4BkQBVRYyJ4-RBrf1K?authuser=1#scrollTo=qlp9O2qaMlBe) — graduation project using deep learning for virtual clothing try-on, with computer vision and model-inference components.
@@ -143,7 +143,6 @@ I also mentor and teach technology programs. My interests include backend archit
 </p>
 
 <p align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=marwan-shamel1&theme=darkhub&title=Repositories,Commits,Followers,Experience" alt="GitHub profile trophies" />
-  </a>
+  <img src="https://img.shields.io/github/followers/marwan-shamel1?label=Followers&style=for-the-badge&logo=github" alt="GitHub followers" />
+  <img src="https://img.shields.io/github/public-repos/marwan-shamel1?label=Public%20repositories&style=for-the-badge&logo=github" alt="Public repositories" />
 </p>
