@@ -469,11 +469,6 @@ PROJECTS = [
               "dose numbers not in the retrieved text are rejected; anything outside the corpus is refused.",
          chips=["Python", "BM25", "Qwen2.5", "Guardrails"],
          stats=[("0/18", "invented doses"), ("20/20", "out of scope refused")]),
-    dict(slug="arabic-medical-demo", title="arabic-medical-demo", tag="DEMO · AI", color=VIOLET,
-         desc="The model in front of a user: Qwen2.5-1.5B with the QLoRA adapter I trained, 4-bit on CPU, "
-              "Arabic right to left. Adapter and GGUF build are public on Hugging Face.",
-         chips=["PyTorch", "PEFT", "Streamlit", "GGUF"],
-         stats=[("87k", "training rows"), ("1.5B", "parameters")]),
     dict(slug="E-PROVA", title="E-PROVA", tag="GRADUATION · 96%", color=AMBER,
          desc="Virtual try-on on IDM-VTON, plus the Flask API that serves the model to a client. "
               "Led the team and did the integration work.",
@@ -484,16 +479,18 @@ PROJECTS = [
               "and Socket.IO chat on the same server.",
          chips=["Express 5", "MongoDB", "Socket.IO", "JWT"],
          stats=[("TypeScript", "typed end to end"), ("1", "server, 2 transports")]),
-    dict(slug="nile-thread-shop-assistant", title="nile-thread-shop-assistant", tag="LIVE DEMO", color=SKY,
-         desc="Shop assistant on a Vercel function, answering in Egyptian Arabic or English from the store catalogue, "
-              "with a deterministic engine underneath so stock is never invented.",
-         chips=["Node.js", "Serverless", "LLM", "Vercel"],
-         stats=[("2", "languages"), ("0", "invented stock")]),
-    dict(slug="Object-detection-cv-pipeline", title="Object-detection-cv-pipeline", tag="COMPUTER VISION", color=PINK,
-         desc="End to end detection and classification from scratch: preprocessing, Canny segmentation, HOG features, "
-              "a Keras classifier, and a Gradio UI to try it.",
-         chips=["OpenCV", "HOG", "Keras", "Gradio"],
-         stats=[("0", "pretrained weights"), ("4", "metrics reported")]),
+    dict(slug="follwing_workers_vacance", title="follwing_workers_vacance", tag="OPERATIONS · DJANGO", color=VIOLET,
+         desc="Leave system for a military unit's civilian staff: a worker files, the personnel manager endorses or "
+              "returns it with reasons, the commander approves and prints the order. Six leave types, Arabic right "
+              "to left, offline.",
+         chips=["Django", "SQLite", "PySide6", "RTL"],
+         stats=[("3", "approval levels"), ("6", "leave types")]),
+    dict(slug="AI_PROJ_HE", title="AI_PROJ_HE", tag="GAME AI", color=PINK,
+         desc="4×4×4 tic-tac-toe against a minimax search with alpha-beta pruning over the cube's 76 winning lines, "
+              "scored by a line heuristic and capped by a time budget so it answers fast. Tkinter desktop build, "
+              "same engine served over HTTP for the web version.",
+         chips=["Python", "Minimax", "Alpha-Beta", "Tkinter"],
+         stats=[("76", "winning lines"), ("3", "difficulty levels")]),
 ]
 
 
@@ -523,7 +520,10 @@ def project_svg(p):
              f'stroke="{col}" stroke-opacity="0.55"/>')
     g.append(t(w - 16 - pw / 2, 30.5, p["tag"], 8.2, col, "700", "middle", MONO))
     y = 56
-    for ln in wrap(p["desc"], w - 40, 11)[:4]:
+    lines = wrap(p["desc"], w - 40, 11)
+    if len(lines) > 4:
+        raise SystemExit(f'description for {p["slug"]} needs {len(lines)} lines, card fits 4 - shorten it')
+    for ln in lines:
         g.append(t(20, y, ln, 10.6, "#C3CEDD"))
         y += 14.5
     sy = h - 66
@@ -999,7 +999,7 @@ def main():
     write("streak.svg", streak_svg())
     write("current.svg", current_svg())
     write("footer.svg", footer_svg())
-    titles = [(1, "About Me", "who I am"), (3, "Selected Work", "6 projects"),
+    titles = [(1, "About Me", "who I am"), (3, "Selected Work", "5 projects"),
               (9, "Dig Deeper", "the long version"), (10, "Contribution Flow", "the snake"),
               (11, "Connect", "email, CV, links")]
     for n, label, right in titles:

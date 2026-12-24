@@ -48,16 +48,15 @@ I also mentor and teach technology programs. My interests include backend archit
 <h2><img src="assets/titles/03.svg" width="100%" alt="Selected Work" /></h2>
 
 <p align="center">
-  <a href="https://github.com/marwan-shamel1/arabic-medical-rag"><img src="assets/projects/arabic-medical-rag.svg" width="49%" alt="arabic-medical-rag: cited Arabic drug reference over FDA labels" /></a>
-  <a href="https://github.com/marwan-shamel1/arabic-medical-demo"><img src="assets/projects/arabic-medical-demo.svg" width="49%" alt="arabic-medical-demo: Qwen2.5-1.5B with a QLoRA adapter, 4-bit on CPU" /></a>
-</p>
-<p align="center">
+  <a href="https://github.com/marwan-shamel1/arabic-medical-rag"><img src="assets/projects/arabic-medical-rag.svg" width="49%" alt="arabic-medical-rag: cited Arabic drug reference over 77 FDA labels" /></a>
   <a href="https://github.com/marwan-shamel1/E-PROVA"><img src="assets/projects/E-PROVA.svg" width="49%" alt="E-PROVA: virtual try-on on IDM-VTON with a Flask API, graded 96%" /></a>
-  <a href="https://github.com/marwan-shamel1/Object-detection-cv-pipeline"><img src="assets/projects/Object-detection-cv-pipeline.svg" width="49%" alt="Object-detection-cv-pipeline: HOG features, a Keras classifier and a Gradio UI" /></a>
 </p>
 <p align="center">
   <a href="https://github.com/marwan-shamel1/socialMedia"><img src="assets/projects/socialMedia.svg" width="49%" alt="socialMedia: Express 5 and MongoDB social backend with Socket.IO chat" /></a>
-  <a href="https://nile-thread-shop-assistant.vercel.app"><img src="assets/projects/nile-thread-shop-assistant.svg" width="49%" alt="nile-thread-shop-assistant: shop assistant on a Vercel function, Arabic and English" /></a>
+  <a href="https://github.com/marwan-shamel1/follwing_workers_vacance"><img src="assets/projects/follwing_workers_vacance.svg" width="49%" alt="follwing_workers_vacance: Django leave system with three approval levels and six leave types" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/marwan-shamel1/AI_PROJ_HE"><img src="assets/projects/AI_PROJ_HE.svg" width="49%" alt="AI_PROJ_HE: minimax and alpha-beta over a 4x4x4 cube with 76 winning lines" /></a>
 </p>
 
 More work, with the links as they were:
