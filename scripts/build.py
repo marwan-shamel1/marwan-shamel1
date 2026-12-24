@@ -548,7 +548,7 @@ CAREER = [
     ("Helwan University", "B.Sc. Computer Science", "10/2021 – 06/2025", CYAN),
     ("IEEE Cairo", "Volunteer instructor", "09/2023 – 12/2023", VIOLET),
     ("almentor", "Coordinator and instructor", "07/2024 – 06/2026", GREEN),
-    ("Udacity", "Instructor", "", AMBER),
+    ("Udacity", "Instructor", "07/2024 – 06/2026", AMBER),
     ("iSchool", "Instructor", "01/2025 – 06/2026", PINK),
     ("AI Vision", "AI and computer vision engineer", "06/2025 – 10/2025", SKY),
     ("Military service", "Mandatory service completed", "until 12/2026", "#94A3B8"),
