@@ -341,8 +341,8 @@ def id_card_svg():
     g.append(rect(0, 44, w, 18, "#0E1B2C"))
     g.append(mono(20, 28, "// developer", 11, GREEN, "700"))
     g.append(mono(w - 20, 28, "ID 2022-2026", 9.5, DIM, anchor="end"))
-    # avatar block
-    g.append(group(rect(24, 82, 84, 84, "#101E33", "#233450", rx=16)
+    g.append(group(f'<g opacity="1">{rect(24, 82, 84, 84, "#101E33", "#233450", rx=16)}'
+                   f'<animate attributeName="opacity" values="1;0.5;1" dur="4s" begin="0.8s" repeatCount="indefinite"/></g>'
                    + t(66, 132, "MS", 26, CYAN, "700", "middle", MONO), 0.2, dur=0.5, dy=6))
     g.append(group(t(126, 108, "Marwan Shamel", 18, TEXT, "700")
                    + t(126, 130, "Backend developer", 11.5, MUTED)
@@ -354,16 +354,26 @@ def id_card_svg():
     for i, (k, v) in enumerate(rows):
         g.append(group(mono(24, y, k, 9.5, DIM) + t(120, y, v, 11, "#B7C4D6"), 0.45 + i * 0.09, dur=0.4, dy=5))
         y += 22
-    # barcode
     bx = 24
     bars = ""
     for i, wid in enumerate([2, 4, 1, 3, 2, 1, 4, 2, 3, 1, 2, 4, 1, 2, 3]):
         bars += f'<rect x="{bx}" y="{h-32}" width="{wid}" height="16" fill="#243449"/>'
         bx += wid + 3
     g.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="0.95s" dur="0.4s" fill="freeze"/>{bars}'
+             f'<circle cx="{w - 62}" cy="{h - 24}" r="2.6" fill="{GREEN}">'
+             f'<animate attributeName="opacity" values="1;0.15;1" dur="2.2s" begin="1.2s" repeatCount="indefinite"/></circle>'
              f'{mono(w - 24, h - 20, "verified", 9.5, GREEN, anchor="end")}</g>')
+    sid = uid("ids")
+    g.append(f'<defs><linearGradient id="{sid}" x1="0" y1="0" x2="0" y2="1">'
+             f'<stop offset="0" stop-color="#8FF0FF" stop-opacity="0"/>'
+             f'<stop offset="0.5" stop-color="#8FF0FF" stop-opacity="0.5"/>'
+             f'<stop offset="1" stop-color="#8FF0FF" stop-opacity="0"/></linearGradient>'
+             f'<clipPath id="{sid}c"><rect x="0" y="0" width="{w}" height="{h}" rx="18"/></clipPath></defs>'
+             f'<g clip-path="url(#{sid}c)"><rect x="0" y="0" width="{w}" height="46" fill="url(#{sid})" opacity="0">'
+             f'<animate attributeName="y" values="0;284" dur="7s" begin="1.4s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="0;0.4;0.4;0" keyTimes="0;0.1;0.85;1" dur="7s" begin="1.4s" '
+             f'repeatCount="indefinite"/></rect></g>')
     return svg(w, h, "".join(g))
-
 
 # =====================================================================
 # 4. impact strip
@@ -384,11 +394,16 @@ def impact_svg():
                          fill=TEXT, weight="700")
         g.append(group(inner, b, dur=0.5, dy=10))
         g.append(group(cnt + t(x + 22, 92, label, 10.5, MUTED), b + 0.05, dur=0.45, dy=8))
-        g.append(rect(x + 6, 16, 3, h - 32, col, rx=1.5, opacity=0))
-        g[-1] = f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="{b+0.2:.2f}s" dur="0.4s" fill="freeze"/>' \
-                f'{rect(x + 6, 16, 3, h - 32, col, rx=1.5)}</g>'
+        g.append(f'<rect x="{x + 6}" y="16" width="3" height="{h-32}" fill="{col}" rx="1.5" opacity="0">'
+                 f'<animate attributeName="opacity" values="0;1;0.3;1" keyTimes="0;0.06;0.5;1" '
+                 f'dur="3.6s" begin="{0.3 + i * 0.55:.2f}s" repeatCount="indefinite"/></rect>')
+    cid = uid("im")
+    g.append(f'<defs><clipPath id="{cid}"><rect x="0" y="0" width="{w}" height="{h}" rx="16"/></clipPath></defs>'
+             f'<g clip-path="url(#{cid})"><rect x="-180" y="0" width="180" height="{h}" fill="url(#sheen)" opacity="0">'
+             f'<animate attributeName="x" values="-180;1080" dur="7.5s" begin="1.2s" repeatCount="indefinite"/>'
+             f'<animate attributeName="opacity" values="0;0.45;0.45;0" keyTimes="0;0.08;0.9;1" '
+             f'dur="7.5s" begin="1.2s" repeatCount="indefinite"/></rect></g>')
     return svg(w, h, "".join(g))
-
 
 # =====================================================================
 # 5. api card
@@ -548,7 +563,11 @@ def career_svg():
     x0, x1 = 98, w - 98
     step = (x1 - x0) / (n - 1)
     body = [f'<line x1="{x0}" y1="{axis_y}" x2="{x1}" y2="{axis_y}" stroke="#243449" stroke-width="2"'
-            f'{draw(0.35, x1-x0, 1.0)}']
+            f'{draw(0.35, x1-x0, 1.0)}',
+            f'<circle cx="{x0}" cy="{axis_y}" r="4" fill="#8FF0FF" opacity="0">'
+            f'<animate attributeName="cx" values="{x0};{x1}" dur="9s" begin="1s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.9;0.9;0" keyTimes="0;0.08;0.92;1" dur="9s" '
+            f'begin="1s" repeatCount="indefinite"/></circle>']
     cw = 106
     for i, (org, role, dates, col) in enumerate(CAREER):
         cx = x0 + i * step
@@ -567,16 +586,16 @@ def career_svg():
             inner += t(cx, ty, ln, 8.6, MUTED, "400", "middle")
             ty += 10
         body.append(group(inner, b, dur=0.5, dy=16 if above else -16))
+        ring_begin = 0.9 + i * 0.42
         body.append(f'<g opacity="0"><animate attributeName="opacity" values="0;1" begin="{b+0.18:.2f}s" '
                     f'dur="0.3s" fill="freeze"/>{circle(cx, axis_y, 5.5, col, "#0B1220", 2)}'
-                    f'<circle cx="{cx}" cy="{axis_y}" r="5.5" fill="none" stroke="{col}" stroke-width="1.2">'
-                    f'<animate attributeName="r" values="5.5;13" begin="{b+0.2:.2f}s" dur="0.9s" fill="freeze"/>'
-                    f'<animate attributeName="opacity" values="0.9;0" begin="{b+0.2:.2f}s" dur="0.9s" fill="freeze"/>'
-                    f'</circle></g>')
+                    f'<circle cx="{cx}" cy="{axis_y}" r="5.5" fill="none" stroke="{col}" stroke-width="1.3" opacity="0.8">'
+                    f'<animate attributeName="r" values="5.5;14" dur="3.4s" begin="{ring_begin:.2f}s" repeatCount="indefinite"/>'
+                    f'<animate attributeName="opacity" values="0.8;0" dur="3.4s" begin="{ring_begin:.2f}s" '
+                    f'repeatCount="indefinite"/></circle></g>')
     body.append(group(mono(28, h - 18, "dates from the CV published at portfolio-v2/public/cv", 9.5, DIM),
                       1.9, dur=0.5, dy=4))
     return svg(w, h, card(w, h, 5, "Career Path", "2021 → now", "".join(body)))
-
 
 # =====================================================================
 # 8. tech stack
@@ -603,8 +622,11 @@ STACK = [
 def stack_svg():
     row_h = 88
     h = 38 + 26 + row_h * len(STACK) + 12
+    grid_top = 62
+    grid_bot = 66 + row_h * (len(STACK) - 1) + 78
     body = []
     y = 66
+    k = 0
     for r, (label, items) in enumerate(STACK):
         rb = 0.2 + r * 0.12
         body.append(group(rect(28, y + 16, 86, 26, "#0E1A2B", STROKE, rx=13)
@@ -612,14 +634,34 @@ def stack_svg():
         x = 150
         for i, (slug, name, col) in enumerate(items):
             b = rb + 0.06 + i * 0.05
+            fl = 0.35 + ((k * 0.37 + r * 0.9) % 4.2)
             cell = (rect(x - 8, y + 2, 72, 68, "#0E1A2B", "#1A2740", rx=11)
                     + icon(slug, x + 12, y + 11, 32, col)
                     + t(x + 28, y + 61, name, 8.6, MUTED, "500", "middle"))
-            body.append(group(cell, b, dur=0.4, dy=10))
+            inner = (f'<g>{cell}'
+                     f'<animateTransform attributeName="transform" type="translate" '
+                     f'values="0 0;0 -6;0 0" dur="4.2s" begin="{fl:.2f}s" repeatCount="indefinite"/></g>'
+                     f'<ellipse cx="{x + 28}" cy="{y + 76}" rx="20" ry="2.8" fill="{col}" opacity="0.26">'
+                     f'<animate attributeName="rx" values="20;13;20" dur="4.2s" begin="{fl:.2f}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" values="0.26;0.09;0.26" dur="4.2s" begin="{fl:.2f}s" '
+                     f'repeatCount="indefinite"/></ellipse>')
+            body.append(group(inner, b, dur=0.4, dy=10))
             x += 80
+            k += 1
         y += row_h
+    sid = uid("sc")
+    body.append(
+        f'<defs><linearGradient id="{sid}" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#8FF0FF" stop-opacity="0"/>'
+        f'<stop offset="0.5" stop-color="#8FF0FF" stop-opacity="0.4"/>'
+        f'<stop offset="1" stop-color="#8FF0FF" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="{sid}c"><rect x="24" y="{grid_top}" width="952" '
+        f'height="{grid_bot - grid_top + 8}" rx="12"/></clipPath></defs>'
+        f'<g clip-path="url(#{sid}c)"><rect x="24" y="{grid_top}" width="952" height="86" fill="url(#{sid})" opacity="0">'
+        f'<animate attributeName="y" values="{grid_top};{grid_bot - 4}" dur="8s" begin="1s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.55;0.55;0" keyTimes="0;0.08;0.92;1" dur="8s" begin="1s" '
+        f'repeatCount="indefinite"/></rect></g>')
     return svg(1000, h, card(1000, h, 6, "Tech Stack", "what the repos actually use", "".join(body)))
-
 
 # =====================================================================
 # 9. stats
@@ -633,8 +675,10 @@ def stats_svg():
     x = 28
     for i, (label, value, sub, ic, col) in enumerate(tiles):
         b = 0.15 + i * 0.12
-        inner = (rect(x, 58, 300, 66, "#0E1A2B", STROKE, rx=12)
-                 + icon(ic, x + 18, 78, 24, col)
+        glow = (f'<g opacity="1">{icon(ic, x + 18, 78, 24, col)}'
+                f'<animate attributeName="opacity" values="1;0.4;1" dur="3.8s" begin="{0.5 + i * 0.7:.2f}s" '
+                f'repeatCount="indefinite"/></g>')
+        inner = (rect(x, 58, 300, 66, "#0E1A2B", STROKE, rx=12) + glow
                  + t(x + 56, 98, label, 11, MUTED)
                  + mono(x + 282, 98, sub, 9, DIM, anchor="end"))
         cnt, _ = counter(x + 56, 84, value, 24, b + 0.1)
@@ -652,13 +696,16 @@ def stats_svg():
         body.append(f'<rect x="{cx:.1f}" y="166" width="0" height="16" fill="{col}" clip-path="url(#barclip)">'
                     f'{grow_width(seg, 0.45 + i*0.07, dur=0.9)}</rect>')
         cx += seg
+    body.append(f'<g clip-path="url(#barclip)"><rect x="-150" y="166" width="150" height="16" fill="url(#sheen)" opacity="0">'
+                f'<animate attributeName="x" values="-150;{bw}" dur="5.5s" begin="1.2s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.08;0.85;1" dur="5.5s" '
+                f'begin="1.2s" repeatCount="indefinite"/></rect></g>')
     for i, (name, v, col) in enumerate(LANGS):
         col_i, row = i % 4, i // 4
         px, py = x0 + col_i * 236, 208 + row * 26
         body.append(group(circle(px + 4, py - 4, 4.5, col) + t(px + 15, py, name, 11.5, TEXT)
                           + mono(px + 218, py, f"{100*v/total:.1f}%", 10.5, MUTED, anchor="end"),
                           0.95 + i * 0.05, dur=0.4, dy=5))
-    # commits per year
     base = 372
     body.append(group(mono(28, 272, "commits authored per year", 9.5, DIM)
                       + mono(w - 28, 272, f"{COMMITS} in total", 9.5, DIM, anchor="end"), 0.7, dur=0.5, dy=5))
@@ -679,7 +726,6 @@ def stats_svg():
         cnt, _ = counter(cx, base - bh - 8, v, 9, b + 0.2, fill=DIM, weight="400", anchor="middle", dur=0.7)
         body.append(group(cnt + mono(cx, base + 15, label, 9, MUTED, anchor="middle"), b + 0.15, dur=0.4, dy=4))
     return svg(w, h, card(w, h, 7, "GitHub Analytics", f"counted {GEN}", "".join(body)))
-
 
 # =====================================================================
 # 10. streak + heatmap
@@ -721,6 +767,15 @@ def streak_svg():
         body.append(f'<rect x="{hx + week*(cell+gap):.2f}" y="{hy + wd*(cell+gap):.2f}" width="{cell}" '
                     f'height="{cell}" rx="2.6" fill="{levels[lvl]}" opacity="0">'
                     f'<animate attributeName="opacity" values="0;1" begin="{b:.2f}s" dur="0.3s" fill="freeze"/></rect>')
+    gw = (max(c[0] for c in cells) + 1) * (cell + gap)
+    gh = 7 * (cell + gap)
+    hid = uid("hw")
+    body.append(f'<defs><clipPath id="{hid}"><rect x="{hx - 2}" y="{hy - 2}" width="{gw + 2}" '
+                f'height="{gh}" rx="3"/></clipPath></defs>'
+                f'<g clip-path="url(#{hid})"><rect x="-180" y="{hy}" width="180" height="{gh}" fill="url(#sheen)" opacity="0">'
+                f'<animate attributeName="x" values="-180;{gw + 10:.0f}" dur="7s" begin="1.6s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;0.5;0.5;0" keyTimes="0;0.08;0.9;1" dur="7s" begin="1.6s" '
+                f'repeatCount="indefinite"/></rect></g>')
     # month labels
     seen = set()
     for week, wd, n in sorted(cells, key=lambda c: (c[0], c[1])):
@@ -794,12 +849,21 @@ def current_svg():
                  + t(46, y + 40, desc, 10.5, MUTED))
         pw = 10 + len(status) * 6.4
         inner += (rect(w - 46 - pw, y + 18, pw, 18, "#0B1626", col, rx=9)
-                  + t(w - 46 - pw / 2, y + 30.5, status, 8.2, col, "700", "middle", MONO))
+                  + t(w - 46 - pw / 2, y + 30.5, status, 8.2, col, "700", "middle", MONO)
+                  + f'<circle cx="{w - 40 - pw:.1f}" cy="{y + 27}" r="2.4" fill="{col}">'
+                  f'<animate attributeName="opacity" values="1;0.2;1" dur="2.4s" begin="{0.6 + i * 0.9:.2f}s" '
+                  f'repeatCount="indefinite"/></circle>')
         g.append(group(inner, b, dur=0.5, dy=10))
+        cid = uid("cu")
+        g.append(f'<defs><clipPath id="{cid}"><rect x="28" y="{y}" width="{w-56}" height="54" rx="12"/></clipPath></defs>'
+                 f'<g clip-path="url(#{cid})"><rect x="-160" y="{y}" width="160" height="54" fill="url(#sheen)" opacity="0">'
+                 f'<animate attributeName="x" values="-160;1020" dur="6.5s" begin="{1.1 + i * 2.4:.2f}s" '
+                 f'repeatCount="indefinite"/>'
+                 f'<animate attributeName="opacity" values="0;0.32;0.32;0" keyTimes="0;0.08;0.6;1" dur="6.5s" '
+                 f'begin="{1.1 + i * 2.4:.2f}s" repeatCount="indefinite"/></rect></g>')
         y += 62
     g.append(group(mono(28, h - 12, "military service completed 12/2026 · available now", 9.5, DIM), 0.6, dur=0.4, dy=4))
     return svg(w, h, card(w, h, 4, "Currently Building", "2026 →", "".join(g)))
-
 
 # =====================================================================
 # 13. what I bring
