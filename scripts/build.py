@@ -485,6 +485,12 @@ PROJECTS = [
               "to left, offline.",
          chips=["Django", "SQLite", "PySide6", "RTL"],
          stats=[("3", "approval levels"), ("6", "leave types")]),
+    dict(slug="modern-store", title="Modern Store", tag="DESKTOP · ERP", color=SKY,
+         desc="Windows desktop ERP for an equipment and spare-parts retailer, built with the team: Electron, React and "
+              "TypeScript, an Express API on local PostgreSQL with Prisma. Stock ledger, POS, assembly from BOMs, "
+              "workshop repairs.",
+         chips=["Electron", "React", "Prisma", "PostgreSQL"],
+         stats=[("39", "passing tests"), ("4", "payment methods")]),
     dict(slug="AI_PROJ_HE", title="AI_PROJ_HE", tag="GAME AI", color=PINK,
          desc="4×4×4 tic-tac-toe against a minimax search with alpha-beta pruning over the cube's 76 winning lines, "
               "scored by a line heuristic and capped by a time budget so it answers fast. Tkinter desktop build, "
@@ -999,7 +1005,7 @@ def main():
     write("streak.svg", streak_svg())
     write("current.svg", current_svg())
     write("footer.svg", footer_svg())
-    titles = [(1, "About Me", "who I am"), (3, "Selected Work", "5 projects"),
+    titles = [(1, "About Me", "who I am"), (3, "Selected Work", "6 projects"),
               (9, "Dig Deeper", "the long version"), (10, "Contribution Flow", "the snake"),
               (11, "Connect", "email, CV, links")]
     for n, label, right in titles:

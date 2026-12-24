@@ -56,6 +56,7 @@ I also mentor and teach technology programs. My interests include backend archit
   <a href="https://github.com/marwan-shamel1/follwing_workers_vacance"><img src="assets/projects/follwing_workers_vacance.svg" width="49%" alt="follwing_workers_vacance: Django leave system with three approval levels and six leave types" /></a>
 </p>
 <p align="center">
+  <a href="https://github.com/Mohamed-shamel1/modern_store"><img src="assets/projects/modern-store.svg" width="49%" alt="Modern Store: Windows desktop ERP for an equipment retailer, built with the team (Electron, React, Prisma)" /></a>
   <a href="https://github.com/marwan-shamel1/AI_PROJ_HE"><img src="assets/projects/AI_PROJ_HE.svg" width="49%" alt="AI_PROJ_HE: minimax and alpha-beta over a 4x4x4 cube with 76 winning lines" /></a>
 </p>
 
