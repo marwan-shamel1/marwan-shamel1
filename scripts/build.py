@@ -548,7 +548,7 @@ CAREER = [
     ("Helwan University", "B.Sc. Computer Science", "10/2021 – 06/2025", CYAN),
     ("IEEE Cairo", "Volunteer instructor", "09/2023 – 12/2023", VIOLET),
     ("almentor", "Coordinator and instructor", "07/2024 – 06/2026", GREEN),
-    ("Neuronetix", "Machine learning trainee", "08/2024 – 09/2024", AMBER),
+    ("Udacity", "Instructor", "", AMBER),
     ("iSchool", "Instructor", "01/2025 – 06/2026", PINK),
     ("AI Vision", "AI and computer vision engineer", "06/2025 – 10/2025", SKY),
     ("Military service", "Mandatory service completed", "until 12/2026", "#94A3B8"),
@@ -576,9 +576,12 @@ def career_svg():
         ch = 96
         cy = axis_y - 22 - ch if above else axis_y + 22
         inner = (rect(cx - cw / 2, cy, cw, ch, "#0E1A2B", STROKE, rx=10)
-                 + rect(cx - cw / 2, cy, cw, 3, col, rx=1.5)
-                 + mono(cx, cy + 19, dates, 8.2, col, anchor="middle"))
+                 + rect(cx - cw / 2, cy, cw, 3, col, rx=1.5))
         ty = cy + 36
+        if dates:
+            inner += mono(cx, cy + 19, dates, 8.2, col, anchor="middle")
+        else:
+            ty = cy + 26
         for ln in wrap(org, cw - 14, 10.4)[:2]:
             inner += t(cx, ty, ln, 10.4, TEXT, "700", "middle")
             ty += 12

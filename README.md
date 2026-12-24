@@ -74,7 +74,7 @@ More work, with the links as they were:
 
 
 <p align="center">
-  <img src="assets/career.svg" width="100%" alt="2021 Helwan University computer science, 2023 IEEE Cairo volunteer instructor, 2024 almentor coordinator and instructor, 2024 Neuronetix machine learning trainee, 2025 iSchool instructor, 2025 AI Vision AI and computer vision engineer, 2026 military service completed" />
+  <img src="assets/career.svg" width="100%" alt="2021 Helwan University computer science, 2023 IEEE Cairo volunteer instructor, 2024 almentor coordinator and instructor, Udacity instructor, 2025 iSchool instructor, 2025 AI Vision AI and computer vision engineer, 2026 military service completed" />
 </p>
 
 
