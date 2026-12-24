@@ -913,7 +913,7 @@ def footer_svg():
     g.append(t(28, 42, "Open to backend and applied-AI roles.", 13, TEXT, "600"))
     g.append(mono(28, 66, "Cairo, Egypt · portfolio, LinkedIn and Hugging Face below", 10, DIM))
     g.append(mono(w - 28, 42, "marwan-shamel1", 11, CYAN, "700", anchor="end", ls=1))
-    g.append(mono(w - 28, 66, f"cards regenerate from data · {GEN}", 9, DIM, anchor="end"))
+    g.append(mono(w - 28, 66, f"figures as of {GEN}", 9, DIM, anchor="end"))
     return svg(w, h, "".join(g))
 
 
