@@ -1,38 +1,37 @@
 {
- "generated_at": "2026-12-28",
+ "generated_at": "2026-12-29",
  "login": "marwan-shamel1",
- "repos_public": 27,
+ "repos_public": 28,
  "stars": 5,
  "followers": 6,
- "commits_authored": 281,
+ "commits_authored": 283,
  "first_commit": "2022-05-08",
  "commits_by_year": {
   "2022": 119,
   "2023": 6,
   "2024": 40,
   "2025": 60,
-  "2026": 56
+  "2026": 58
  },
  "languages_bytes": {
   "Jupyter Notebook": 14073426,
   "Python": 433267,
   "HTML": 368208,
-  "JavaScript": 307724,
-  "CSS": 162866,
-  "TypeScript": 86822,
+  "JavaScript": 307841,
+  "CSS": 214200,
+  "TypeScript": 183561,
   "Other": 35741
  },
  "languages_all": 10,
  "contributions": {
-  "total": 72,
-  "active_days": 14,
+  "total": 76,
+  "active_days": 15,
   "longest_streak": 6,
   "window": {
-   "start": "2025-12-29",
-   "end": "2026-12-28"
+   "start": "2025-12-30",
+   "end": "2026-12-29"
   },
   "days": {
-   "2025-12-29": 0,
    "2025-12-30": 0,
    "2025-12-31": 0,
    "2026-01-01": 0,
@@ -396,7 +395,8 @@
    "2026-12-25": 0,
    "2026-12-26": 6,
    "2026-12-27": 7,
-   "2026-12-28": 3
+   "2026-12-28": 3,
+   "2026-12-29": 4
   }
  },
  "author_emails": [
